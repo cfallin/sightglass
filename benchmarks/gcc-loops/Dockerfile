@@ -29,6 +29,6 @@ ENV PATH /wasi-sdk
 COPY gcc-loops.cpp .
 COPY sightglass.h .
 WORKDIR /benchmark
-RUN $CXX $CXXFLAGS ../gcc-loops.cpp -O3 -fno-exceptions -g -I.. -o benchmark.wasm
+RUN $CXX $CXXFLAGS ../gcc-loops.cpp -O0 -fno-exceptions -g -I.. -o benchmark.wasm
 # We output the Wasm file to the `/benchmark` directory, where the client
 # expects it.

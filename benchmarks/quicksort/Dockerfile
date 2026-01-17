@@ -29,6 +29,6 @@ ENV PATH /wasi-sdk
 COPY quicksort.c .
 COPY sightglass.h .
 WORKDIR /benchmark
-RUN $CC $CFLAGS ../quicksort.c -O3 -g -I.. -o benchmark.wasm
+RUN $CC $CFLAGS ../quicksort.c -O0 -g -I.. -o benchmark.wasm
 # We output the Wasm file to the `/benchmark` directory, where the client
 # expects it.

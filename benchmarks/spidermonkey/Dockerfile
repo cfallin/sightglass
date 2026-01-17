@@ -13,7 +13,7 @@ RUN git clone -b rev_b02d76023a15a3fa8c8f54bff5dac91099669003 \
     --single-branch https://github.com/bytecodealliance/spidermonkey-wasi-embedding
 WORKDIR /usr/src/spidermonkey-wasi-embedding
 ENV DEBIAN_FRONTEND=noninteractive
-RUN ./download-engine.sh
+RUN ./download-engine.sh debug
 
 WORKDIR /opt
 # Download the appropriate wasi-sdk for the target architecture

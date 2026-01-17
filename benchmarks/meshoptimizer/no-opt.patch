@@ -1,0 +1,52 @@
+diff --git a/Makefile b/Makefile
+index 6697c13..2768767 100644
+--- a/Makefile
++++ b/Makefile
+@@ -39,7 +39,7 @@ WASMCC?=$(WASI_SDK)/bin/clang++
+ WASIROOT?=$(WASI_SDK)/share/wasi-sysroot
+ 
+ WASM_FLAGS=--target=wasm32-wasi --sysroot=$(WASIROOT)
+-WASM_FLAGS+=-O3 -DNDEBUG -nostartfiles -nostdlib -Wl,--no-entry -Wl,-s
++WASM_FLAGS+=-O0 -DNDEBUG -nostartfiles -nostdlib -Wl,--no-entry -Wl,-s
+ WASM_FLAGS+=-fno-slp-vectorize -fno-vectorize -fno-unroll-loops
+ WASM_FLAGS+=-Wl,-z -Wl,stack-size=24576 -Wl,--initial-memory=65536
+ WASM_EXPORT_PREFIX=-Wl,--export
+@@ -65,11 +65,11 @@ ifeq ($(config),trace)
+ endif
+ 
+ ifeq ($(config),scalar)
+-	CXXFLAGS+=-O3 -DNDEBUG -DMESHOPTIMIZER_NO_SIMD
++	CXXFLAGS+=-O0 -DNDEBUG -DMESHOPTIMIZER_NO_SIMD
+ endif
+ 
+ ifeq ($(config),release)
+-	CXXFLAGS+=-O3 -DNDEBUG
++	CXXFLAGS+=-O0 -DNDEBUG
+ endif
+ 
+ ifeq ($(config),coverage)
+@@ -156,19 +156,19 @@ codecbench: tools/codecbench.cpp $(LIBRARY)
+ 	$(CXX) $^ $(CXXFLAGS) $(LDFLAGS) -o $@
+ 
+ codecbench.js: tools/codecbench.cpp ${LIBRARY_SOURCES}
+-	emcc $^ -O3 -g -DNDEBUG -s TOTAL_MEMORY=268435456 -s SINGLE_FILE=1 -o $@
++	emcc $^ -O0 -g -DNDEBUG -s TOTAL_MEMORY=268435456 -s SINGLE_FILE=1 -o $@
+ 
+ codecbench-simd.js: tools/codecbench.cpp ${LIBRARY_SOURCES}
+-	emcc $^ -O3 -g -DNDEBUG -s TOTAL_MEMORY=268435456 -s SINGLE_FILE=1 -msimd128 -o $@
++	emcc $^ -O0 -g -DNDEBUG -s TOTAL_MEMORY=268435456 -s SINGLE_FILE=1 -msimd128 -o $@
+ 
+ codecbench.wasm: tools/codecbench.cpp ${LIBRARY_SOURCES}
+-	$(WASMCC) $^ -fno-exceptions --target=wasm32-wasi --sysroot=$(WASIROOT) -lc++ -lc++abi -O3 -g -DNDEBUG -o $@
++	$(WASMCC) $^ -fno-exceptions --target=wasm32-wasi --sysroot=$(WASIROOT) -lc++ -lc++abi -O0 -g -DNDEBUG -o $@
+ 
+ codecbench-simd.wasm: tools/codecbench.cpp ${LIBRARY_SOURCES}
+-	$(WASMCC) $^ -fno-exceptions --target=wasm32-wasi --sysroot=$(WASIROOT) -lc++ -lc++abi -O3 -g -DNDEBUG -msimd128 -o $@
++	$(WASMCC) $^ -fno-exceptions --target=wasm32-wasi --sysroot=$(WASIROOT) -lc++ -lc++abi -O0 -g -DNDEBUG -msimd128 -o $@
+ 
+ codecfuzz: tools/codecfuzz.cpp src/vertexcodec.cpp src/indexcodec.cpp
+-	$(CXX) $^ -fsanitize=fuzzer,address,undefined -O1 -g -o $@
++	$(CXX) $^ -fsanitize=fuzzer,address,undefined -O0 -g -o $@
+ 
+ $(LIBRARY): $(LIBRARY_OBJECTS)
+ 	ar rcs $@ $^

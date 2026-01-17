@@ -16,7 +16,9 @@ RUN git clone https://github.com/zeux/meshoptimizer.git \
 WORKDIR /usr/src/meshoptimizer
 COPY sightglass.h .
 COPY sightglass.patch .
+COPY no-opt.patch .
 RUN patch -Np1 < ./sightglass.patch
+RUN patch -Np1 < ./no-opt.patch
 
 # Meshoptimizer is expected to be compiled with emscripten but that build
 # does not run properly in wasmtime.

@@ -42,8 +42,9 @@ EOF
     # Compile the benchmark
     /opt/wasi-sdk/bin/clang++ -lwasi-emulated-getpid -O3 -std=c++17 \
         -DINPUT_FILE="\"spidermonkey-${name}.input\"" \
+        -DDEBUG \
         -o "/benchmark/spidermonkey-${name}.wasm" runtime.cpp \
-        -I${SMDIR}/release/include/ ${SMDIR}/release/lib/*.o ${SMDIR}/release/lib/*.a
+        -I${SMDIR}/debug/include/ ${SMDIR}/debug/lib/*.o ${SMDIR}/debug/lib/*.a
 
     # Strip the binary
     /opt/wasi-sdk/bin/strip "/benchmark/spidermonkey-${name}.wasm"

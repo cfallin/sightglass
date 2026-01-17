@@ -29,6 +29,6 @@ ENV PATH /wasi-sdk
 COPY HashSet.cpp .
 COPY sightglass.h .
 WORKDIR /benchmark
-RUN $CXX $CXXFLAGS ../HashSet.cpp -O3 -fno-exceptions -g -I.. -o benchmark.wasm
+RUN $CXX $CXXFLAGS ../HashSet.cpp -O0 -fno-exceptions -g -I.. -o benchmark.wasm
 # We output the Wasm file to the `/benchmark` directory, where the client
 # expects it.

@@ -22,7 +22,7 @@ COPY sightglass.h src/libsodium/include/
 COPY add-bench-calls.diff .
 RUN git apply add-bench-calls.diff
 RUN zig build -Dtarget=wasm32-wasi \
-    -Doptimize=ReleaseFast -Dcpu=generic+bulk_memory+simd128 \
+    -Doptimize=Debug -Dcpu=generic+bulk_memory+simd128 \
     -Denable_benchmarks=true -Diterations=1
 
 # Place all of the WebAssembly benchmarks in `/benchmark`. Some benchmarks lose
